@@ -817,7 +817,7 @@ menu, guided development suggestions, single-detail candidate categories, and Ex
 | Symbolism & Story Sparks | Birthday traditions/associations, beliefs, superstitions, tarot, and story seeds |
 | Relationships & Family | Family/parental figures, allies, enemies, organizations, attraction, relationship history, current relationship, compatibility, and intimacy |
 | Medical | Precise measurements, medical history, medications, and meals |
-| Cause of Death | Who died, manner, filtered causes, and an optional story ripple |
+| Cause of Death | Who died, manner, a current pick, collapsed cause browsing, and an optional story ripple |
 | Education & Training | Education, degree subjects, student status, trade training, and feelings about education |
 | Criminal History | Overview and expandable incidents, records, people, and consequences |
 | Voice & Dialogue | Voice sound, dialogue habits, and optional dialogue challenges |
@@ -1050,20 +1050,24 @@ reroll regression, legacy repair, explicit edits, date boundaries, save/undo beh
 mobile layout, and offline reload. Browser checks accept the standard overrides.
 
 
-## Cause of Death (v35)
+## Cause of Death (v36)
 
 Open **Browse all details → Cause of Death**, or **Story tools → Cause of Death**.
-The Character module sits with Medical and Criminal History. Choose **Who died?**:
-This character, Father, Mother, Spouse/Partner, Sibling, Child, Mentor/Friend, or Other.
-Existing Mother and Father status fields, including every original parent-death option,
-stay on Relationships & Family. Older saved characters load with Unknown death fields
-and keep their existing values, locks, notes, and kept snapshots.
+The Character module sits with Medical and Criminal History. The current pick stays at
+the top: who died, manner, cause, and any Story Ripple details you added. Choose
+**Who died?**: This character, Father, Mother, Spouse/Partner, Sibling, Child,
+Mentor/Friend, or Other. Existing Mother and Father status fields, including every
+original parent-death option, stay on Relationships & Family. Older saved characters
+load with Unknown death fields and keep their existing values, locks, notes, and kept
+snapshots.
 
 Manner of Death is Natural, Accident, Homicide, Suicide, Undetermined / Mysterious, or
-Wacky / Wild. Cause of Death is filtered by manner, grouped, searchable, and rollable.
-Story Ripple is optional: Sudden or Drawn-out timing, plus an aftermath hook, or skip it.
-Story tools can roll or pick a death and copy it without building a full character sheet.
-Apply to character writes the same fields used by save, export, Keep, Copy, and undo.
+Wacky / Wild. **Browse causes** stays collapsed until you open it. Inside, causes stay
+filtered by manner, grouped in collapsed sub-groups, searchable, and rollable. Search
+shows a short matching list. Story Ripple is optional and stays compact: Sudden or
+Drawn-out timing, plus an aftermath hook, or skip it. Story tools can roll or pick a
+death and copy it without building a full character sheet. Apply to character writes
+the same fields used by save, export, Keep, Copy, and undo.
 
 `cause-of-death.js` holds the editable lists. Suicide prompts stay at the story level
 and do not include methods. Run `node verify-death.cjs` and `node verify-death-browser.cjs`.
