@@ -55,5 +55,11 @@ const applied=state();D.applyDraft(applied,draft);assert.equal(applied.values['d
 assert.match(D.summaryText(draft),/Cause of Death/);assert.match(D.summaryText(draft),/Manner of death/);
 const skipped=D.cleanDraft({who:'Sibling',manner:'Natural',cause:D.causesFor('Natural')[0].name,timing:D.SKIP,aftermath:D.SKIP});
 assert.equal(D.summaryText(skipped).includes('Timing:'),false);
+assert.equal(D.emptyDraft().browseOpen,false);assert.equal(D.emptyDraft().rippleOpen,false);assert.equal(D.emptyDraft().openGroups.length,0);
+const uiDraft=D.cleanDraft({who:'Sibling',manner:'Accident',cause:D.causesFor('Accident')[0].name,query:'ladder',browseOpen:true,rippleOpen:true,openGroups:['Home / domestic','Home / domestic',12]});
+assert.equal(uiDraft.browseOpen,true);assert.equal(uiDraft.rippleOpen,true);assert.equal(uiDraft.query,'ladder');assert.equal(uiDraft.openGroups.join('|'),'Home / domestic');
+const rolledUi=D.rollDraft(uiDraft,random,{who:false,manner:false,cause:true,ripple:false});
+assert.equal(rolledUi.browseOpen,true);assert.equal(rolledUi.query,'ladder');assert.equal(rolledUi.openGroups.join('|'),'Home / domestic');
+const closed=D.cleanDraft({who:'Mother',manner:'Natural'});assert.equal(closed.browseOpen,false);assert.equal(closed.rippleOpen,false);
 const legacy=D.migrate({values:{birthday:{value:'1988-04-02'}}});assert.equal(legacy.values['death.manner'].value,D.UNKNOWN);assert.equal(legacy.values.birthday.value,'1988-04-02');
-console.log('PASS: Cause of Death manners, grouped causes, search filters, suicide wording, parent-death pool preservation, manner/cause reconcile, locks, Story Ripple skip, workshop draft roll/apply, and legacy Unknown migration.');
+console.log('PASS: Cause of Death manners, grouped causes, search filters, suicide wording, parent-death pool preservation, manner/cause reconcile, locks, Story Ripple skip, collapsed browse defaults, workshop draft roll/apply, and legacy Unknown migration.');

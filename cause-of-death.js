@@ -510,7 +510,7 @@ function applyDraft(s,draft){
  reconcile(s,'all');
  return s;
 }
-function emptyDraft(){return {who:'This character',whoOther:NONE,manner:'Natural',cause:'',timing:SKIP,aftermath:SKIP,query:'',ripple:false};}
+function emptyDraft(){return {who:'This character',whoOther:NONE,manner:'Natural',cause:'',timing:SKIP,aftermath:SKIP,query:'',ripple:false,browseOpen:false,rippleOpen:false,openGroups:[]};}
 function cleanDraft(raw){
  const d=emptyDraft(),src=raw&&typeof raw==='object'?raw:{};
  d.who=whoOptions.includes(src.who)?src.who:'This character';
@@ -522,6 +522,9 @@ function cleanDraft(raw){
  if(typeof src.aftermath==='string'&&src.aftermath&&!aftermaths.includes(src.aftermath))d.aftermath=String(src.aftermath).slice(0,20000);
  d.query=String(src.query??'').slice(0,200);
  d.ripple=src.ripple===true;
+ d.browseOpen=src.browseOpen===true;
+ d.rippleOpen=src.rippleOpen===true;
+ d.openGroups=Array.isArray(src.openGroups)?[...new Set(src.openGroups.filter(g=>typeof g==='string'&&g).map(g=>g.slice(0,80)))].slice(0,40):[];
  return d;
 }
 function rollDraft(draft,random=Math.random,parts={who:true,manner:true,cause:true,ripple:false}){
