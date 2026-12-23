@@ -7,7 +7,7 @@ function element(id){if(!elements.has(id))elements.set(id,{value:'',checked:fals
 const tabs=['build','quick','full','dialogue','now','sheet','saved'].map(tab=>{const e=element('tab-'+tab);e.dataset.tab=tab;return e;});
 const context=vm.createContext({console,Intl,Date,Math,JSON,document:{addEventListener(){},body:{classList:{toggle(){}}},getElementById:element,querySelectorAll:s=>s==='[data-tab]'?tabs:[]},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},navigator:{},location:{protocol:'file:'},setTimeout(){},clearTimeout(){},confirm:()=>true,crypto:{randomUUID:()=>crypto.randomUUID()}});
 context.window=context;context.addEventListener=()=>{};
-for(const f of ['original-data.js','additions.js','core.js','life-data.js','character-life.js','criminal-history.js','right-now-data.js','right-now.js','languages.js','dialogue-data.js','dialogue.js','medical.js','character-canvas.js','character-tools.js','app-updates.js','guided-builder.js','story-data.js','game-genres-data.js','story-metadata.js','story-elements.js','affinity-data.js','character-affinities.js','clothing.js','app.js'])vm.runInContext(source(f),context,{filename:f});
+for(const f of ['original-data.js','additions.js','core.js','life-data.js','character-life.js','criminal-history.js','right-now-data.js','right-now.js','languages.js','dialogue-data.js','dialogue.js','medical.js','cause-of-death.js','character-canvas.js','character-tools.js','app-updates.js','guided-builder.js','story-data.js','game-genres-data.js','story-metadata.js','story-elements.js','affinity-data.js','character-affinities.js','clothing.js','app.js'])vm.runInContext(source(f),context,{filename:f});
 const A=context.CharacterApp,R=context.RightNow,D=context.RightNowData,O=context.ORIGINAL_ELEMENTS,C=context.CharacterCore;
 let s=A.getState();const defs=A.getFields(),now=defs.filter(f=>f.kind==='rightNow'),f=k=>defs.find(x=>x.id==='now.'+k),v=k=>s.values['now.'+k];
 // User-editable source arrays are verified against their runtime wrapper below.
@@ -95,7 +95,7 @@ K.resetCycle(testState);for(const f of defs.filter(f=>f.group==='Appearance'))te
 for(const f of defs.filter(f=>f.group==='Appearance'))testState.values[f.id].kept=true;assert.equal(K.status(testState,defs,()=>true).kind,'empty');
 // Each category has equal probability even though Right Now has many more fields.
 const balanced=clone(s);balanced.canvas=K.defaults();for(const v of Object.values(balanced.values)){v.kept=false;v.focused=true;}balanced.settings.dialogueWildcards=true;balanced.settings.dialogueCombine=true;
-balanced.affinities.animals.active=true;balanced.affinities.supernatural.active=true;const groups=K.availableCategories(defs);assert.equal(groups.length,14);for(let i=0;i<groups.length;i++){K.resetCycle(balanced);let n=0;const result=K.offer(balanced,defs,()=>true,()=>n++===0?(i+.1)/groups.length:0);assert.equal(K.categoryFor(result.field).id,groups[i].id);}
+balanced.affinities.animals.active=true;balanced.affinities.supernatural.active=true;const groups=K.availableCategories(defs);assert.equal(groups.length,15);for(let i=0;i<groups.length;i++){K.resetCycle(balanced);let n=0;const result=K.offer(balanced,defs,()=>true,()=>n++===0?(i+.1)/groups.length:0);assert.equal(K.categoryFor(result.field).id,groups[i].id);}
 const restricted=defs.find(f=>f.kind==='adult');assert.equal(K.eligible(restricted,balanced,()=>false),false);assert(K.foundation.every(id=>!K.eligible(defs.find(f=>f.id===id),balanced,()=>true)));
 balanced.canvas.category='dialogue';balanced.canvas.seen=[];const structured=K.offer(balanced,defs,()=>true);assert(structured.field.kind==='dialogue'||structured.field.id==='CHARACTER_SPEECH');assert.equal(balanced.values[structured.field.id].value,s.values[structured.field.id].value);
 const corrupt=clone(balanced);corrupt.canvas={category:'dead',candidateId:'does-not-exist',seen:['bad','birthday','birthday'],includeFaded:true,suggesting:true};K.migrate(corrupt,defs);assert.equal(corrupt.canvas.category,'surprise');assert.equal(corrupt.canvas.candidateId,null);assert.deepEqual(clone(corrupt.canvas.seen),['birthday']);
@@ -161,12 +161,13 @@ workshopState=A.getState();workshopState.name='<script>bad()</script>';workshopS
 const invalidWorkshop=clone(workshopState);invalidWorkshop.workshop.brief.portrait='data:image/svg+xml,<svg onload="bad()">';invalidWorkshop.workshop.connections.push({id:'bad',character:{version:99}});const safeWorkshop=A.validSnapshot(invalidWorkshop);assert.equal(safeWorkshop.workshop.brief.portrait,'');assert.equal(safeWorkshop.workshop.connections.length,1);const nested=clone(workshopState);nested.workshop.connections[0].character.workshop=clone(workshopState.workshop);assert.equal(A.validSnapshot(nested).workshop.connections[0].character.workshop.connections.length,0);
 for(const id of Object.keys(workshopState.values))workshopState.values[id].kept=false;assert.equal(A.briefData().groups.length,0);assert.equal(T.pressure([],[],'blank').anchors.length,0);
 assert(source('sw.js').includes("'./character-tools.js'"));assert(source('index.html').includes('src="./character-tools.js"'));assert(source('package-app.py').includes("'character-tools.js'"));
+assert(source('sw.js').includes("'./cause-of-death.js'"));assert(source('index.html').includes('src="./cause-of-death.js"'));assert(source('package-app.py').includes("'cause-of-death.js'"));assert(source('index.html').includes('data-go="death"'));assert.equal(context.ORIGINAL_ELEMENTS.parent_status_deceased.length,JSON.parse(source('character_elements.json')).parent_status_deceased.length);
 console.log('PASS: undo/redo, branching and bounded roll history, reload validation, generated sibling inheritance, independent profiles, connection undo, kept scene anchors/responses, curated brief content/escaping/print, and legacy/nested workshop migration.');
 
 // Detail pages partition every field and remain safe to browse and restore.
 {
  const pages=context.CharacterCanvas.pages,all=A.builderAPI().fields,current=A.getState();
- assert.equal(pages.length,14);
+ assert.equal(pages.length,15);
  for(const field of all)assert.equal(pages.filter(page=>page.matches(field)).length,1,'One primary page for '+field.id);
  const expected={identity:['birthday','CHARACTER_NAME_TYPE','extra.language3'],appearance:['appearance.height','appearance.distinctive_features'],personality:['trait.0','personality.values','extra.lying','extra.tiny_ritual'],background:['background.occupation','PRIMARY_TRAUMATIC_EVENT','extra.childhood_belief'],skills:['abilities.skills','extra.collection','extra.signature_possession'],symbolism:['birthSymbols','tarot_cards','BASIC_EVENT'],'relationship-details':['mother','father','background.family_status','relationships.allies','basic.attracted to','relationshipDetails.status']};
  for(const [tab,ids]of Object.entries(expected))for(const id of ids)assert.equal(K.pageFor(all.find(f=>f.id===id)).id,tab,id);
@@ -175,7 +176,7 @@ console.log('PASS: undo/redo, branching and bounded roll history, reload validat
  element('floatingBackToCharacter').onclick();assert.equal(current.tab,'build');assert.equal(element('floatingBackToCharacter').hidden,true);assert.deepEqual(clone(current.values),preserved);
  for(const [category,id,expected]of [['other','extra.collection','skills'],['personality','PRIMARY_TRAUMATIC_EVENT','background'],['symbolism','dialogue.wildcard1','dialogue'],['right-now','now.thought','now']]){const old=clone(current);old.canvas={...K.defaults(category),candidateId:id,suggesting:true,seen:[id]};K.migrate(old,all);assert.equal(old.canvas.category,expected);assert.equal(old.canvas.candidateId,id);assert.deepEqual(clone(old.values),preserved);}
  A.setView(oldTab);
- console.log('PASS: every field has exactly one detail page; family/personality/past/possessions mapping; all 14 views and backup tabs; mobile return; legacy category migration; navigation preserves values and kept snapshots.');
+ console.log('PASS: every field has exactly one detail page; family/personality/past/possessions mapping; all 15 views and backup tabs; mobile return; legacy category migration; navigation preserves values and kept snapshots.');
 }
 
 // Random snapshots sample modules evenly without changing the underlying character.

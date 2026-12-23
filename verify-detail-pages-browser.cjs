@@ -49,6 +49,6 @@ const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),
    if(width===390){await page.locator('#floatingActions summary').click();await page.screenshot({path:'/tmp/character-detail-actions-mobile.png',fullPage:false});}
    assert.deepEqual(errors,[]);await context.close();
   }
-  console.log('PASS: random six-module snapshots, preserved values, manual and automatic selection, snapshot reloads; all 14 pages through Browse, exact field coverage, mobile floating return, stable character data, related links, restored tabs, kept/candidate Explore targets, and overflow at 1440/390/320px.');
+  console.log('PASS: random six-module snapshots, preserved values, manual and automatic selection, snapshot reloads; all 15 pages through Browse, exact field coverage, mobile floating return, stable character data, related links, restored tabs, kept/candidate Explore targets, and overflow at 1440/390/320px.');
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve));}
 })().catch(error=>{console.error(error);process.exitCode=1;});

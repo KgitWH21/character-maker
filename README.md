@@ -57,7 +57,7 @@ the existing alive/deceased arrays. The composed family ingredient uses the requ
 After the three questions, four randomly selected Explore categories provide paths
 into deeper development. You can preview and export at any time; no chapter is compulsory.
 
-**Story tools** opens Right Now, Connected characters, Put them under pressure, and Dialogue.
+**Story tools** opens Right Now, Connected characters, Put them under pressure, Cause of Death, and Dialogue.
 **Library** holds saved versions, JSON export and backup import. **Browse all details** opens
 Quick Snapshot, Full Character, the dedicated detail pages listed below, My Sheet,
 History, and the retained one-detail builder.
@@ -106,7 +106,7 @@ node -e "const fs=require('fs');fs.writeFileSync('original-data.js','window.ORIG
 
 ## Files
 
-`index.html`, `style.css`, `guided.css`, `guided-builder.js`, `guided-ui.js`, `app.js`, `core.js`, `life-data.js`, `character-life.js`, `criminal-history.js`, `additions.js`, `right-now-data.js`, `right-now.js`, `dialogue-data.js`, `dialogue.js`, `character-canvas.js`, `medical.js`, `languages.js`, `character-tools.js`, `app-updates.js`, `original-data.js`, `character_elements.json`, `manifest.webmanifest`, `sw.js`, `icon.svg`, and the PNG files in `icons/` are the app. This README and `character-maker.zip` are optional on your GitHub site. No external fonts or runtime dependencies are used.
+`index.html`, `style.css`, `guided.css`, `guided-builder.js`, `guided-ui.js`, `app.js`, `core.js`, `life-data.js`, `character-life.js`, `criminal-history.js`, `cause-of-death.js`, `additions.js`, `right-now-data.js`, `right-now.js`, `dialogue-data.js`, `dialogue.js`, `character-canvas.js`, `medical.js`, `languages.js`, `character-tools.js`, `app-updates.js`, `original-data.js`, `character_elements.json`, `manifest.webmanifest`, `sw.js`, `icon.svg`, and the PNG files in `icons/` are the app. This README and `character-maker.zip` are optional on your GitHub site. No external fonts or runtime dependencies are used.
 
 ## App updates
 
@@ -817,6 +817,7 @@ menu, guided development suggestions, single-detail candidate categories, and Ex
 | Symbolism & Story Sparks | Birthday traditions/associations, beliefs, superstitions, tarot, and story seeds |
 | Relationships & Family | Family/parental figures, allies, enemies, organizations, attraction, relationship history, current relationship, compatibility, and intimacy |
 | Medical | Precise measurements, medical history, medications, and meals |
+| Cause of Death | Who died, manner, filtered causes, and an optional story ripple |
 | Education & Training | Education, degree subjects, student status, trade training, and feelings about education |
 | Criminal History | Overview and expandable incidents, records, people, and consequences |
 | Voice & Dialogue | Voice sound, dialogue habits, and optional dialogue challenges |
@@ -1047,3 +1048,23 @@ facts are retained. The relationship parameter definitions and generators are un
 Run `node verify-birthday.cjs` and `node verify-birthday-browser.cjs` for the 42-year-old
 reroll regression, legacy repair, explicit edits, date boundaries, save/undo behavior,
 mobile layout, and offline reload. Browser checks accept the standard overrides.
+
+
+## Cause of Death (v35)
+
+Open **Browse all details → Cause of Death**, or **Story tools → Cause of Death**.
+The Character module sits with Medical and Criminal History. Choose **Who died?**:
+This character, Father, Mother, Spouse/Partner, Sibling, Child, Mentor/Friend, or Other.
+Existing Mother and Father status fields, including every original parent-death option,
+stay on Relationships & Family. Older saved characters load with Unknown death fields
+and keep their existing values, locks, notes, and kept snapshots.
+
+Manner of Death is Natural, Accident, Homicide, Suicide, Undetermined / Mysterious, or
+Wacky / Wild. Cause of Death is filtered by manner, grouped, searchable, and rollable.
+Story Ripple is optional: Sudden or Drawn-out timing, plus an aftermath hook, or skip it.
+Story tools can roll or pick a death and copy it without building a full character sheet.
+Apply to character writes the same fields used by save, export, Keep, Copy, and undo.
+
+`cause-of-death.js` holds the editable lists. Suicide prompts stay at the story level
+and do not include methods. Run `node verify-death.cjs` and `node verify-death-browser.cjs`.
+Bump the service worker and release marker together when publishing this module.
